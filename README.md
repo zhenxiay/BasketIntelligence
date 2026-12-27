@@ -6,6 +6,12 @@ Machine Learning functionality for decomposition of advanced statistics (BPM, PE
 
 Data ingestion methods to to Google BigQuery, Fabric Lakehouse and PostgresSQL availiable.
 
+## 🌐 Project website
+
+The README is published at https://zhenxiay.github.io/BasketIntelligence/.
+To enable deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+Changes pushed to `main` are published automatically.
+
 ## 📋 Link to an example dashboard (looker studio):
 https://lookerstudio.google.com/reporting/10cd2c10-17f3-4e0e-aa9c-01fb6470516e/page/x05ZE
 
