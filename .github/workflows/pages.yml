@@ -1,0 +1,54 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare README for Jekyll
+        run: |
+          mkdir -p .pages-source
+          printf '%s\n' '---' 'layout: default' '---' > .pages-source/index.md
+          cat README.md >> .pages-source/index.md
+          printf '%s\n' 'title: BasketIntelligence' 'theme: jekyll-theme-cayman' > .pages-source/_config.yml
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./.pages-source
+          destination: ./_site
+      - name: Verify generated page
+        run: |
+          test -s _site/index.html
+          grep -q 'Getting Started' _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
