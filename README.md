@@ -6,6 +6,12 @@ Machine Learning functionality for decomposition of advanced statistics (BPM, PE
 
 Data ingestion methods to to Google BigQuery, Fabric Lakehouse and PostgresSQL availiable.
 
+## 🌐 Project website
+
+The project website is published at https://zhenxiay.github.io/BasketIntelligence/.
+For a single deployment on each push, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+The branch-based Pages build also serves the same website, rather than rendering this README.
+
 ## 📋 Link to an example dashboard (looker studio):
 https://lookerstudio.google.com/reporting/10cd2c10-17f3-4e0e-aa9c-01fb6470516e/page/x05ZE
 
@@ -150,3 +156,7 @@ dataset.read_team_adv_stats()
         table_name='adv_stats'
     )
 ```
+
+### Databricks reference project
+
+See [Basket Intelligence Databricks](https://github.com/zhenxiay/basket_intelligence_databricks) for a data pipeline deployed on Databricks that uses BasketIntelligence to ingest NBA statistics.
