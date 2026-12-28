@@ -1,0 +1,65 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/site _site/cookbook/demo_img
+          cp index.html _site/
+          cp site/index.html site/site.css _site/site/
+          cp cookbook/demo_img/image.png cookbook/demo_img/basket_intelligence_demo.gif _site/cookbook/demo_img/
+      - name: Verify generated page
+        run: |
+          test -s _site/index.html
+          test -s _site/site/index.html
+          test -s _site/site/site.css
+          test -s _site/cookbook/demo_img/image.png
+          test -s _site/cookbook/demo_img/basket_intelligence_demo.gif
+          grep -Fq 'url=site/' _site/index.html
+          grep -Fq 'location.search + location.hash' _site/index.html
+          grep -q 'id="quickstart"' _site/site/index.html
+          grep -q 'id="cookbook"' _site/site/index.html
+          grep -Fq 'href="site.css"' _site/site/index.html
+          grep -Fq '../cookbook/demo_img/image.png' _site/site/index.html
+          grep -Fq '../cookbook/demo_img/basket_intelligence_demo.gif' _site/site/index.html
+          grep -Fq 'color-scheme: dark' _site/site/site.css
+          grep -Fq 'pip install git+https://github.com/zhenxiay/BasketIntelligence.git' _site/site/index.html
+          grep -Fq 'uv add https://github.com/zhenxiay/BasketIntelligence.git' _site/site/index.html
+          grep -Fq 'pip install https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl' _site/site/index.html
+          grep -Fq 'uv add https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl' _site/site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
