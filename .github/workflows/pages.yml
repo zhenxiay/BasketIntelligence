@@ -34,6 +34,12 @@ jobs:
           test -s _site/demo/basket_intelligence_demo.gif
           grep -q 'id="quickstart"' _site/index.html
           grep -q 'id="cookbook"' _site/index.html
+          grep -Fq 'href="site.css"' _site/index.html
+          grep -Fq 'color-scheme: dark' _site/site.css
+          grep -Fq 'pip install git+https://github.com/zhenxiay/BasketIntelligence.git' _site/index.html
+          grep -Fq 'uv add https://github.com/zhenxiay/BasketIntelligence.git' _site/index.html
+          grep -Fq 'pip install https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl' _site/index.html
+          grep -Fq 'uv add https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl' _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
