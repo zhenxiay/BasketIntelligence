@@ -21,20 +21,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Prepare README for Jekyll
+      - name: Prepare static site
         run: |
-          mkdir -p .pages-source
-          printf '%s\n' '---' 'layout: default' '---' > .pages-source/index.md
-          cat README.md >> .pages-source/index.md
-          printf '%s\n' 'title: BasketIntelligence' 'theme: jekyll-theme-cayman' > .pages-source/_config.yml
-      - uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./.pages-source
-          destination: ./_site
+          mkdir -p _site/demo
+          cp site/index.html site/site.css _site/
+          cp cookbook/demo_img/image.png cookbook/demo_img/basket_intelligence_demo.gif _site/demo/
       - name: Verify generated page
         run: |
           test -s _site/index.html
-          grep -q 'Getting Started' _site/index.html
+          test -s _site/site.css
+          test -s _site/demo/image.png
+          test -s _site/demo/basket_intelligence_demo.gif
+          grep -q 'id="quickstart"' _site/index.html
+          grep -q 'id="cookbook"' _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site

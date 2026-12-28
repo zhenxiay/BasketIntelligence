@@ -8,7 +8,7 @@ Data ingestion methods to to Google BigQuery, Fabric Lakehouse and PostgresSQL a
 
 ## 🌐 Project website
 
-The README is published at https://zhenxiay.github.io/BasketIntelligence/.
+The project website is published at https://zhenxiay.github.io/BasketIntelligence/.
 To enable deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 Changes pushed to `main` are published automatically.
 
