@@ -65,7 +65,16 @@ season.read_team_adv_stats()</code></pre>
       <div class="wrap split">
         <div><p class="eyebrow">02 / GETTING STARTED</p><h2>From install to <em>insight.</em></h2><p>Install the library with pip or uv, then select a season and retrieve the statistics you need.</p><a class="text-link" href="https://github.com/zhenxiay/BasketIntelligence#-installation-options">More installation options ↗</a></div>
         <div class="steps">
-          <div><h3><span class="step-number">01</span> Install the library</h3><div class="code-box"><div class="code-label">TERMINAL / PIP</div><pre><code>pip install git+https://github.com/zhenxiay/BasketIntelligence.git</code></pre></div><p class="note">Or add it to an existing uv project with <code>uv add https://github.com/zhenxiay/BasketIntelligence.git</code>.</p></div>
+          <div><h3><span class="step-number">01</span> Install the library</h3>
+            <p class="note">Choose pip or uv, and install from GitHub or the published wheel.</p>
+            <div class="code-box"><div class="code-label">PIP / GITHUB</div><pre><code>pip install git+https://github.com/zhenxiay/BasketIntelligence.git</code></pre></div>
+            <p class="note">Or install the published release with pip:</p>
+            <div class="code-box"><div class="code-label">PIP / RELEASE WHEEL</div><pre><code>pip install https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl</code></pre></div>
+            <p class="note">For uv, create a project with <code>uv init BasketIntelligence</code> and <code>cd BasketIntelligence</code>, or use an existing uv project. Then choose one:</p>
+            <div class="code-box"><div class="code-label">UV / GITHUB</div><pre><code>uv add https://github.com/zhenxiay/BasketIntelligence.git</code></pre></div>
+            <p class="note">Or add the published release with uv:</p>
+            <div class="code-box"><div class="code-label">UV / RELEASE WHEEL</div><pre><code>uv add https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl</code></pre></div>
+          </div>
           <div><h3><span class="step-number">02</span> Read a season</h3><div class="code-box"><div class="code-label">PYTHON</div><pre><code>from BasketIntelligence.create_season import CreateSeason
 
 dataset = CreateSeason("2025")
