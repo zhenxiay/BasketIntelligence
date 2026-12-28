@@ -156,3 +156,7 @@ dataset.read_team_adv_stats()
         table_name='adv_stats'
     )
 ```
+
+### Databricks reference project
+
+See [Basket Intelligence Databricks](https://github.com/zhenxiay/basket_intelligence_databricks) for a data pipeline deployed on Databricks that uses BasketIntelligence to ingest NBA statistics.
