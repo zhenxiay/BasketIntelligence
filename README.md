@@ -21,11 +21,19 @@ You can install this libary either with pip or uv. Choose the option that best s
 
 ### Option 1: Install with pip install
 
-Install using pip install from GitHub repo:
+Install the lightweight core from GitHub:
 
 ```bash
 pip install git+https://github.com/zhenxiay/BasketIntelligence.git
 ```
+
+To include the optional Spark dependency, install the `spark` extra instead:
+
+```bash
+pip install "BasketIntelligence[spark] @ git+https://github.com/zhenxiay/BasketIntelligence.git"
+```
+
+Spark functionality is only needed for Spark session creation; calling `get_spark()` without the extra raises an installation hint.
 
 Install using pip install from published release (.whl file):
 
