@@ -80,7 +80,13 @@ season.read_team_adv_stats()</code></pre>
             <p class="note">The published v1.0.0 wheel predates the optional Spark extra; adding it with uv may still install PySpark as mandatory:</p>
             <div class="code-box"><div class="code-label">UV / RELEASE WHEEL</div><pre><code>uv add https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl</code></pre></div>
           </div>
-          <div><h3><span class="step-number">02</span> Read a season</h3><div class="code-box"><div class="code-label">PYTHON</div><pre><code>from BasketIntelligence.create_season import CreateSeason
+          <div><h3><span class="step-number">02</span> Team shooting from the CLI</h3>
+            <p class="note">With the GitHub installation above, fetch team shooting statistics as CSV without PySpark. This command retrieves live data from Basketball Reference; the older v1.0.0 wheel does not include it.</p>
+            <div class="code-box"><div class="code-label">TERMINAL / CSV TO STDOUT</div><pre><code>basketintelligence team-shooting --year 2025</code></pre></div>
+            <p class="note">Save the CSV to a file instead:</p>
+            <div class="code-box"><div class="code-label">TERMINAL / CSV FILE</div><pre><code>basketintelligence team-shooting --year 2025 --output team-shooting-2025.csv</code></pre></div>
+          </div>
+          <div><h3><span class="step-number">03</span> Read a season with Python</h3><div class="code-box"><div class="code-label">PYTHON</div><pre><code>from BasketIntelligence.create_season import CreateSeason
 
 dataset = CreateSeason("2025")
 dataset.read_stats_per_game()
