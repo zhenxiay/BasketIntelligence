@@ -1,5 +1,6 @@
 """Offline tests for the team-shooting command."""
 
+import re
 from unittest.mock import Mock
 
 import pandas as pd
@@ -8,6 +9,7 @@ from typer.testing import CliRunner
 from BasketIntelligence import cli
 
 runner = CliRunner()
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 
 def test_team_shooting_stdout(monkeypatch):
@@ -45,15 +47,16 @@ def test_team_shooting_help():
     result = runner.invoke(cli.app, ["team-shooting", "--help"])
 
     assert result.exit_code == 0
-    assert "--year" in result.stdout
-    assert "--output" in result.stdout
+    output = ANSI_ESCAPE.sub("", result.stdout)
+    assert "--year" in output
+    assert "--output" in output
 
 
 def test_team_shooting_requires_year():
     result = runner.invoke(cli.app, ["team-shooting"])
 
-    assert result.exit_code != 0
-    assert "--year" in result.output
+    assert result.exit_code == 2
+    assert "--year" in ANSI_ESCAPE.sub("", result.output)
 
 
 def test_team_shooting_create_error(monkeypatch):
