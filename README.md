@@ -72,6 +72,22 @@ Add package from published release (.whl file):
 uv add https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl
 ```
 
+## 🏀 Team shooting CLI
+
+After installing the package from GitHub, fetch team shooting statistics for an NBA season as CSV:
+
+```bash
+basketintelligence team-shooting --year 2025
+```
+
+Write the CSV to a file instead of stdout:
+
+```bash
+basketintelligence team-shooting --year 2025 --output team-shooting-2025.csv
+```
+
+The command uses `CreateSeason.read_team_shooting()` and retrieves data from Basketball Reference, so it requires network access. PySpark is not required. Run `basketintelligence team-shooting --help` for options. The older published v1.0.0 wheel does not include this command.
+
 ## 🚀 Getting Started
 ```python
 from BasketIntelligence.create_season import CreateSeason

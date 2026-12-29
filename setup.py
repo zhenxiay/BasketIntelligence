@@ -12,8 +12,12 @@ setup(
         'sqlalchemy',
         'psycopg2',
         "scikit-learn",
+        "typer>=0.12,<1",
         'numpy'
     ],
+    entry_points={
+        "console_scripts": ["basketintelligence=BasketIntelligence.cli:app"],
+    },
     extras_require={
         'spark': ['pyspark>=3.5.1,<4'],
     },
