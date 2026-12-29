@@ -66,16 +66,27 @@ season.read_team_adv_stats()</code></pre>
         <div><p class="eyebrow">02 / GETTING STARTED</p><h2>From install to <em>insight.</em></h2><p>Install the library with pip or uv, then select a season and retrieve the statistics you need.</p><a class="text-link" href="https://github.com/zhenxiay/BasketIntelligence#-installation-options">More installation options ↗</a></div>
         <div class="steps">
           <div><h3><span class="step-number">01</span> Install the library</h3>
-            <p class="note">Choose pip or uv, and install from GitHub or the published wheel.</p>
-            <div class="code-box"><div class="code-label">PIP / GITHUB</div><pre><code>pip install git+https://github.com/zhenxiay/BasketIntelligence.git</code></pre></div>
-            <p class="note">Or install the published release with pip:</p>
+            <p class="note">Install the lightweight core from GitHub with pip or uv. PySpark is optional and is only needed for Spark session features.</p>
+            <div class="code-box"><div class="code-label">PIP / GITHUB — CORE</div><pre><code>pip install git+https://github.com/zhenxiay/BasketIntelligence.git</code></pre></div>
+            <p class="note">To use Spark features, install the <code>spark</code> extra instead:</p>
+            <div class="code-box"><div class="code-label">PIP / GITHUB — WITH SPARK</div><pre><code>pip install "BasketIntelligence[spark] @ git+https://github.com/zhenxiay/BasketIntelligence.git"</code></pre></div>
+            <p class="note">The published v1.0.0 wheel predates the optional Spark extra and may still install PySpark as a required dependency. Use the GitHub install above for the lightweight core.</p>
+            <p class="note">Published release wheel:</p>
             <div class="code-box"><div class="code-label">PIP / RELEASE WHEEL</div><pre><code>pip install https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl</code></pre></div>
             <p class="note">For uv, create a project with <code>uv init BasketIntelligence</code> and <code>cd BasketIntelligence</code>, or use an existing uv project. Then choose one:</p>
-            <div class="code-box"><div class="code-label">UV / GITHUB</div><pre><code>uv add https://github.com/zhenxiay/BasketIntelligence.git</code></pre></div>
-            <p class="note">Or add the published release with uv:</p>
+            <div class="code-box"><div class="code-label">UV / GITHUB — CORE</div><pre><code>uv add https://github.com/zhenxiay/BasketIntelligence.git</code></pre></div>
+            <p class="note">For Spark features, add the optional extra:</p>
+            <div class="code-box"><div class="code-label">UV / GITHUB — WITH SPARK</div><pre><code>uv add "BasketIntelligence[spark] @ git+https://github.com/zhenxiay/BasketIntelligence.git"</code></pre></div>
+            <p class="note">The published v1.0.0 wheel predates the optional Spark extra; adding it with uv may still install PySpark as mandatory:</p>
             <div class="code-box"><div class="code-label">UV / RELEASE WHEEL</div><pre><code>uv add https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl</code></pre></div>
           </div>
-          <div><h3><span class="step-number">02</span> Read a season</h3><div class="code-box"><div class="code-label">PYTHON</div><pre><code>from BasketIntelligence.create_season import CreateSeason
+          <div><h3><span class="step-number">02</span> Team shooting from the CLI</h3>
+            <p class="note">With the GitHub installation above, fetch team shooting statistics as CSV without PySpark. This command retrieves live data from Basketball Reference; the older v1.0.0 wheel does not include it.</p>
+            <div class="code-box"><div class="code-label">TERMINAL / CSV TO STDOUT</div><pre><code>basketintelligence team-shooting --year 2025</code></pre></div>
+            <p class="note">Save the CSV to a file instead:</p>
+            <div class="code-box"><div class="code-label">TERMINAL / CSV FILE</div><pre><code>basketintelligence team-shooting --year 2025 --output team-shooting-2025.csv</code></pre></div>
+          </div>
+          <div><h3><span class="step-number">03</span> Read a season with Python</h3><div class="code-box"><div class="code-label">PYTHON</div><pre><code>from BasketIntelligence.create_season import CreateSeason
 
 dataset = CreateSeason("2025")
 dataset.read_stats_per_game()

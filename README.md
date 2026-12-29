@@ -21,11 +21,19 @@ You can install this libary either with pip or uv. Choose the option that best s
 
 ### Option 1: Install with pip install
 
-Install using pip install from GitHub repo:
+Install the lightweight core from GitHub:
 
 ```bash
 pip install git+https://github.com/zhenxiay/BasketIntelligence.git
 ```
+
+To include the optional Spark dependency, install the `spark` extra instead:
+
+```bash
+pip install "BasketIntelligence[spark] @ git+https://github.com/zhenxiay/BasketIntelligence.git"
+```
+
+Spark functionality is only needed for Spark session creation; calling `get_spark()` without the extra raises an installation hint.
 
 Install using pip install from published release (.whl file):
 
@@ -63,6 +71,22 @@ Add package from published release (.whl file):
 ```bash
 uv add https://github.com/zhenxiay/BasketIntelligence/releases/download/v1.0.0/BasketIntelligence-1.0.0-py3-none-any.whl
 ```
+
+## 🏀 Team shooting CLI
+
+After installing the package from GitHub, fetch team shooting statistics for an NBA season as CSV:
+
+```bash
+basketintelligence team-shooting --year 2025
+```
+
+Write the CSV to a file instead of stdout:
+
+```bash
+basketintelligence team-shooting --year 2025 --output team-shooting-2025.csv
+```
+
+The command uses `CreateSeason.read_team_shooting()` and retrieves data from Basketball Reference, so it requires network access. PySpark is not required. Run `basketintelligence team-shooting --help` for options. The older published v1.0.0 wheel does not include this command.
 
 ## 🚀 Getting Started
 ```python
